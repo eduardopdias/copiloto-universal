@@ -40,6 +40,8 @@ class OverlayCardManager(
         mainHandler.post {
             removerCard()
 
+            val nomeApp = resultado.oferta.appNome
+
             val corBorda = when (resultado.veredito) {
                 VereditoSemaforo.VERDE -> Color.parseColor("#1B8E3E")
                 VereditoSemaforo.AMARELO -> Color.parseColor("#D98200")
@@ -59,7 +61,7 @@ class OverlayCardManager(
             }
 
             val tvTopo = TextView(context).apply {
-                text = "${resultado.appNome} • ${resultado.tituloVeredito}"
+                text = "$nomeApp • ${resultado.tituloVeredito}"
                 setTextColor(corBorda)
                 textSize = 14f
                 setTypeface(typeface, android.graphics.Typeface.BOLD)
@@ -108,10 +110,10 @@ class OverlayCardManager(
                         LancamentoFinanceiro(
                             tipo = TipoLancamento.GANHO,
                             categoria = CategoriaLancamento.CORRIDA_APP,
-                            descricao = "${resultado.appNome} (${"%.1f".format(resultado.oferta.kmTotal)} km)",
+                            descricao = "$nomeApp (${"%.1f".format(resultado.oferta.kmTotal)} km)",
                             valor = resultado.oferta.valorBruto,
                             kmRodado = resultado.oferta.kmTotal,
-                            appOrigem = resultado.appNome
+                            appOrigem = nomeApp
                         )
                     )
                     Toast.makeText(
